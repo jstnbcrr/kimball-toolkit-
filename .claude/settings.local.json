@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/parse_pdf.py)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx vite:*)",
+      "Bash(claude -p --output-format json --system-prompt \"You are a test assistant.\")",
+      "Bash(claude -p --output-format stream-json --include-partial-messages --system-prompt \"Be brief.\")",
+      "Bash(claude -p --output-format stream-json --include-partial-messages --verbose --system-prompt \"Be brief.\")",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(curl -s http://localhost:3001/api/define -X POST -H \"Content-Type: application/json\" -d '{\"term\":\"grain\"}')",
+      "Bash(pkill -f \"node server/index.js\")",
+      "Bash(pkill -f \"vite\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d.get\\('definition',''\\)[:200]\\)\")",
+      "Read(//tmp/**)"
+    ]
+  }
+}

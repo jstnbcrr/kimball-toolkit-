@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* App 2 design tokens — Blueprint Architect */
+    --bg-primary: #0A0F1E;
+    --bg-secondary: #111827;
+    --bg-tertiary: #1F2937;
+    --bg-card: #111827;
+    --accent-amber: #F59E0B;
+    --accent-cyan: #00D4FF;
+    --accent-gold: #FFD700;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #475569;
+    --border: #1F2937;
+    --border-subtle: #1a2235;
+    /* Schema builder */
+    --fact-blue: #1D4ED8;
+    --dim-amber: #D97706;
+    --date-gold: #B45309;
+    --deg-slate: #374151;
+    --junk-purple: #6D28D9;
+    --snowflake-red: #DC2626;
+    /* Blueprint grid */
+    --blueprint-grid: rgba(0, 212, 255, 0.06);
+    --blueprint-line: rgba(0, 212, 255, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+  ::-webkit-scrollbar-thumb { background: var(--bg-tertiary); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+}
+
+@layer components {
+  /* ── Kimball term highlights ── */
+  .kimball-term {
+    @apply inline-block px-1.5 py-0.5 rounded text-amber-300 bg-amber-900/25
+           border border-amber-700/40 cursor-pointer text-sm font-medium
+           hover:bg-amber-800/40 hover:border-amber-500/60 transition-all duration-150;
+  }
+
+  /* ── Chapter reading area ── */
+  .chapter-content {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #CBD5E1;
+    max-width: 78ch;
+  }
+
+  .chapter-content h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #F1F5F9;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .chapter-content h2 {
+    font-family: 'Inter', sans-serif;
+    color: var(--accent-amber);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .chapter-content h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #94A3B8;
+    font-size: 1.05rem;
+    font-style: italic;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── Mono / code ── */
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ── Cards ── */
+  .card {
+    @apply rounded-xl border;
+    background: var(--bg-card);
+    border-color: var(--border);
+  }
+
+  .card-glow {
+    @apply rounded-xl border;
+    background: var(--bg-card);
+    border-color: var(--border);
+    box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.05), 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold
+           px-4 py-2 rounded-lg transition-colors duration-150 text-sm;
+  }
+
+  .btn-cyan {
+    @apply bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-400
+           border border-cyan-500/30 hover:border-cyan-400/50
+           px-4 py-2 rounded-lg transition-all duration-150 text-sm font-medium;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium
+           px-4 py-2 rounded-lg transition-colors duration-150 text-sm
+           border border-slate-700;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-slate-800 text-slate-400 hover:text-slate-200
+           px-3 py-1.5 rounded-lg transition-colors duration-150 text-sm;
+  }
+
+  /* ── Grade badges ── */
+  .grade-A { @apply text-emerald-400 bg-emerald-900/30 border-emerald-700/50; }
+  .grade-B { @apply text-cyan-400 bg-cyan-900/30 border-cyan-700/50; }
+  .grade-C { @apply text-amber-400 bg-amber-900/30 border-amber-700/50; }
+  .grade-D { @apply text-orange-400 bg-orange-900/30 border-orange-700/50; }
+  .grade-F { @apply text-red-400 bg-red-900/30 border-red-700/50; }
+
+  /* ── Blueprint canvas ── */
+  .blueprint-bg {
+    background-color: #0A0F1E;
+    background-image:
+      linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px),
+      linear-gradient(var(--blueprint-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blueprint-grid) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  }
+}
+
+/* ── React Flow overrides ── */
+.react-flow__background { background-color: #0A0F1E !important; }
+.react-flow__controls button {
+  background: #1F2937 !important;
+  border-color: #374151 !important;
+  color: #F1F5F9 !important;
+}
+.react-flow__minimap { background: #111827 !important; }
+.react-flow__edge-path { stroke-width: 2; }
+
+/* ── Chapter prose ── */
+.prose-kimball p { margin-bottom: 1.2rem; }
+.prose-kimball ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem; }
+.prose-kimball ol { list-style-type: decimal; margin-left: 1.5rem; margin-bottom: 1rem; }
+.prose-kimball li { margin-bottom: 0.35rem; }
+
+/* ── Chat markdown ── */
+.chat-markdown strong { color: #F1F5F9; font-weight: 600; }
+.chat-markdown em { color: #94A3B8; font-style: italic; }
+.chat-markdown code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82em;
+  background: #0A0F1E;
+  border: 1px solid #1F2937;
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  color: #00D4FF;
+}
+.chat-markdown pre {
+  background: #0A0F1E;
+  border: 1px solid #1F2937;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+.chat-markdown pre code { background: none; border: none; padding: 0; color: #94A3B8; }
+.chat-markdown ul { list-style: disc; margin-left: 1.2rem; margin-bottom: 0.5rem; }
+.chat-markdown ol { list-style: decimal; margin-left: 1.2rem; margin-bottom: 0.5rem; }
+.chat-markdown li { margin-bottom: 0.2rem; }
+.chat-markdown h3 { color: #F59E0B; font-weight: 600; margin: 0.75rem 0 0.3rem; font-family: 'Playfair Display', serif; }
+.chat-markdown p { margin-bottom: 0.5rem; }
+.chat-markdown blockquote {
+  border-left: 3px solid #00D4FF;
+  padding-left: 0.75rem;
+  margin: 0.5rem 0;
+  color: #94A3B8;
+  font-style: italic;
+}
+
+/* ── Animations ── */
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slide-in-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes blueprint-unfold {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0); }
+  50% { box-shadow: 0 0 20px 4px rgba(0, 212, 255, 0.15); }
+}
+@keyframes amber-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+  50% { box-shadow: 0 0 16px 3px rgba(245, 158, 11, 0.2); }
+}
+
+.animate-fade-in { animation: fade-in 0.3s ease-out; }
+.animate-slide-in-right { animation: slide-in-right 0.25s ease-out; }
+.animate-slide-in-up { animation: slide-in-up 0.4s ease-out; }
+.animate-blueprint-unfold { animation: blueprint-unfold 0.5s ease-out; }
+.animate-glow-pulse { animation: glow-pulse 3s infinite; }
+.animate-amber-pulse { animation: amber-pulse 2.5s infinite; }
+
+/* ── Typing cursor ── */
+.typing-cursor::after {
+  content: '▋';
+  animation: blink 1s step-end infinite;
+  color: var(--accent-cyan);
+}
+@keyframes blink { from, to { opacity: 1; } 50% { opacity: 0; } }
+
+/* ── XP bar ── */
+.xp-bar {
+  background: linear-gradient(90deg, #00D4FF, #F59E0B);
+}
+
+/* ── Snowflake warning ── */
+.snowflake-edge .react-flow__edge-path {
+  stroke: #DC2626 !important;
+  stroke-dasharray: 5 3;
+  animation: dash 0.5s linear infinite;
+}
+@keyframes dash { to { stroke-dashoffset: -8; } }
+
+/* ── Playfair headings ── */
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.font-serif { font-family: 'Source Serif 4', Georgia, serif; }
